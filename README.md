@@ -35,3 +35,20 @@ python lab_6/code/detect.py tuned
 python lab_6/code/inspection.py tuned
 python lab_6/code/summary.py
 ```
+
+## Додаткові експерименти
+
+Після базових команд виконайте experiment.py у папці відповідної роботи. Для графіків та оцінок застосовано NumPy, pandas, SciPy, Matplotlib, seaborn і scikit-learn. Додаткові модулі виконуються в такому порядку.
+
+| Робота | Скрипти після основного досліду |
+|---|---|
+| 1 | experiment.py обчислює квартилі, групові статистики та часткові кореляції. |
+| 2 | experiment.py перевіряє масштабування, криву навчання та перестановочну важливість. |
+| 3 | experiment.py і residuals.py порівнюють набори факторів, часове перенесення та залишки. |
+| 4 | experiment.py і validation.py перевіряють стійкість і рейтинг нульових вимірів на всьому наборі. |
+| 5 | experiment.py відновлює моделі з results. repeat.py повторює навчання у тимчасовій папці. uncertainty.py оцінює інтервали. |
+| 6 | Скопіюйте runs/parts_fast/weights/best.pt з каталогу даних до lab_6/results/best.pt. Запустіть experiment.py та examples.py. |
+| 7 | experiment.py порівнює прогнози на однакових рядках. masking.py оцінює вплив явних тегів. |
+| РГР | experiment.py і probes.py запускають сервер самостійно. Попередньо звільніть порт 18891. |
+
+Для РГР необхідні requests, psutil, локальний llama-server для Windows і ваги Qwen2.5 Instruct Q4_K_M у lab_RGR/data. Файли qwen.gguf і qwen15.gguf відповідають моделям 0.5B та [1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF). Шлях до llama-server.exe можна встановити у змінній середовища LLAMA_SERVER. Скрипт planning.py порівнює збережений перший прогін results/initial_probes.csv та results/probes.csv. Щоб відтворити перший прогін, у тимчасовій копії замініть у функції agent розпізнавання одиниць на попередню реалізацію з [початкового коміту](https://github.com/designerpromax/sshi-variant-10/blob/10fe2d9/lab_RGR/code/main.py), зберігаючи перевірку __name__. Запустіть probes.py, збережіть результат як initial_probes.csv, поверніть поточну функцію й повторіть probes.py. Дані тестів синтетичні.
